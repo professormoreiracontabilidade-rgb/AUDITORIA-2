@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professor Moreira - Questão 02 - Auditoria / Estoques</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Arial, Helvetica, sans-serif;}
+    body{background:linear-gradient(135deg,#071a52,#0b5ed7,#22c55e);min-height:100vh;color:#111;}
+    .lock{position:fixed;inset:0;background:linear-gradient(160deg,#020617,#0f172a 55%,#1d4ed8);z-index:999;display:flex;align-items:center;justify-content:center;padding:18px;}
+    .lock-card{width:100%;max-width:430px;background:#fff;border-radius:24px;padding:26px 20px;box-shadow:0 20px 45px rgba(0,0,0,.45);text-align:center;border:5px solid #facc15;}
+    .lock-card h1{font-size:28px;color:#0f172a;line-height:1.1;margin-bottom:8px;}
+    .tag{display:inline-block;background:#dc2626;color:white;font-weight:900;border-radius:999px;padding:9px 16px;margin:10px 0;font-size:16px;letter-spacing:.7px;}
+    .subject{background:#dbeafe;border:2px dashed #1d4ed8;border-radius:16px;padding:12px;margin:12px 0;font-size:18px;font-weight:800;color:#1e3a8a;}
+    .lock-card p{font-size:15px;color:#334155;margin:8px 0 15px;}
+    input{width:100%;padding:14px;border-radius:14px;border:2px solid #cbd5e1;margin:7px 0;font-size:16px;}
+    button{width:100%;padding:15px;border:none;border-radius:16px;background:#16a34a;color:white;font-size:18px;font-weight:900;margin-top:10px;box-shadow:0 6px 0 #166534;cursor:pointer;}
+    .error{color:#dc2626;font-size:14px;font-weight:700;margin-top:8px;display:none;}
+    .wrap{max-width:520px;margin:0 auto;padding:14px 12px 28px;}
+    .header{background:#0f172a;color:white;border-radius:0 0 24px 24px;padding:18px 14px;text-align:center;border-bottom:5px solid #facc15;position:sticky;top:0;z-index:5;}
+    .header h2{font-size:23px;margin-bottom:4px;}
+    .header div{font-size:14px;color:#fde68a;font-weight:800;}
+    .card{background:#fff;border-radius:22px;padding:18px;margin-top:16px;box-shadow:0 10px 25px rgba(0,0,0,.18);border-left:7px solid #2563eb;}
+    .card h3{font-size:22px;color:#1e3a8a;margin-bottom:10px;}
+    .question{font-size:18px;line-height:1.55;color:#111827;}
+    .options{margin-top:14px;display:grid;gap:9px;}
+    .opt{background:#f1f5f9;padding:12px;border-radius:14px;font-size:17px;border:2px solid #e2e8f0;}
+    .correct{background:#dcfce7;border-color:#22c55e;font-weight:900;}
+    .wrong{background:#fee2e2;border-color:#ef4444;}
+    .step{background:#fefce8;border:2px solid #facc15;border-radius:18px;padding:14px;margin:12px 0;font-size:17px;line-height:1.5;}
+    .step strong{color:#92400e;}
+    .answer{background:#dcfce7;border:3px solid #16a34a;border-radius:20px;padding:16px;text-align:center;font-size:22px;font-weight:900;color:#14532d;margin-top:14px;}
+    .macete{background:#e0f2fe;border:3px solid #0284c7;border-radius:20px;padding:16px;font-size:18px;line-height:1.45;color:#0c4a6e;font-weight:800;}
+    .nav{display:flex;gap:10px;margin-top:16px;}
+    .nav button{font-size:15px;margin:0;padding:12px;box-shadow:none;background:#1d4ed8;}
+    .footer{text-align:center;color:white;font-size:13px;margin-top:22px;font-weight:700;}
+    .hidden{display:none;}
+  </style>
+</head>
+<body>
+  <div class="lock" id="lock">
+    <div class="lock-card">
+      <h1>CURSO DE CONTABILIDADE<br>PROFESSOR MOREIRA</h1>
+      <div class="tag">TREINAMENTO PESADO</div>
+      <div class="subject">ASSUNTO: AUDITORIA — OPINIÃO DO AUDITOR E ESTOQUES</div>
+      <p><strong>ACESSO BLOQUEADO</strong><br>Preencha seus dados para liberar o treinamento.</p>
+      <input id="nome" placeholder="Digite seu nome" />
+      <input id="whats" placeholder="Digite seu WhatsApp" />
+      <button onclick="liberar()">LIBERAR ACESSO</button>
+      <div class="error" id="erro">Preencha nome e WhatsApp para continuar.</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="header">
+      <h2>PROFESSOR MOREIRA</h2>
+      <div>Questão 02 • Auditoria • Treinamento Pesado</div>
+    </div>
+
+    <section class="card" id="tela1">
+      <h3>QUESTÃO 02</h3>
+      <div class="question">
+        A empresa XXX S.A. utiliza critério do <strong>Primeiro a Entrar, Primeiro a Sair (PEPS)</strong> para o custo dos estoques da sua controlada internacional e o critério do <strong>custo médio ponderado</strong> para seus estoques.<br><br>
+        Considerando-se as informações apresentadas, o relatório do auditor sobre as demonstrações financeiras da XXX deve expressar uma
+      </div>
+      <div class="options">
+        <div class="opt correct">(A) opinião não modificada.</div>
+        <div class="opt">(B) opinião modificada por falta de consistência.</div>
+        <div class="opt">(C) opinião modificada devido a uma inconsistência com a utilização do PEPS.</div>
+        <div class="opt">(D) opinião adversa.</div>
+        <div class="opt">(E) abstenção de opinião.</div>
+      </div>
+      <div class="nav"><button onclick="mostrar(2)">VER RESOLUÇÃO</button></div>
+    </section>
+
+    <section class="card hidden" id="tela2">
+      <h3>RESOLUÇÃO DETALHADA</h3>
+      <div class="step"><strong>1º ponto:</strong> o PEPS e o custo médio ponderado são métodos aceitos para mensuração de estoques.</div>
+      <div class="step"><strong>2º ponto:</strong> o enunciado não informa erro, fraude, distorção relevante ou limitação no trabalho do auditor.</div>
+      <div class="step"><strong>3º ponto:</strong> se não há distorção relevante nem limitação de evidência, o auditor não precisa modificar sua opinião.</div>
+      <div class="answer">GABARITO: A<br>OPINIÃO NÃO MODIFICADA</div>
+      <div class="nav"><button onclick="mostrar(1)">VOLTAR</button><button onclick="mostrar(3)">VER MACETE</button></div>
+    </section>
+
+    <section class="card hidden" id="tela3">
+      <h3>MACETE DO PROFESSOR MOREIRA</h3>
+      <div class="macete">
+        PEPS + CUSTO MÉDIO = métodos permitidos.<br><br>
+        Se a questão não disser que houve erro relevante, falta de evidência ou descumprimento da norma, a resposta será:<br><br>
+        <strong>OPINIÃO NÃO MODIFICADA.</strong>
+      </div>
+      <div class="nav"><button onclick="mostrar(2)">VOLTAR</button><button onclick="reiniciar()">REINICIAR</button></div>
+    </section>
+
+    <div class="footer">Curso de Contabilidade Professor Moreira • WhatsApp 61 985323574</div>
+  </div>
+
+  <script>
+    function liberar(){
+      const nome = document.getElementById('nome').value.trim();
+      const whats = document.getElementById('whats').value.trim();
+      if(!nome || !whats){ document.getElementById('erro').style.display='block'; return; }
+      localStorage.setItem('pm_nome', nome);
+      localStorage.setItem('pm_whats', whats);
+      document.getElementById('lock').style.display='none';
+    }
+    function mostrar(n){
+      [1,2,3].forEach(i=>document.getElementById('tela'+i).classList.add('hidden'));
+      document.getElementById('tela'+n).classList.remove('hidden');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    function reiniciar(){ mostrar(1); }
+  </script>
+</body>
+</html>
